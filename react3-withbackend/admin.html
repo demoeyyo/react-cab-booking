@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Motion Taxi - Admin</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: #161b22;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            border: 1px solid #30363d;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            color: #58a6ff;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        label {
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            display: block;
+            color: #8b949e;
+        }
+        input {
+            padding: 0.9rem;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            background: #0d1117;
+            color: #e6edf3;
+            font-size: 1rem;
+        }
+        input:focus {
+            outline: none;
+            border-color: #58a6ff;
+            box-shadow: 0 0 0 3px rgba(88,166,255,0.2);
+        }
+        button {
+            background: #238636;
+            color: white;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #2ea043;
+        }
+        .error {
+            color: #f85149;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 0.8rem;
+        }
+        #admin-view {
+            padding: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 0.9rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #30363d;
+        }
+        th {
+            background: #21262d;
+            color: #58a6ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="admin-login">
+        <h2>Admin Login</h2>
+        <form id="admin-form">
+            <label for="admin-user">Username</label>
+            <input type="text" id="admin-user" required autocomplete="off">
+
+            <label for="admin-pass">Password</label>
+            <input type="password" id="admin-pass" required autocomplete="off">
+
+            <button type="submit">Login</button>
+        </form>
+        <p id="login-error" class="error"></p>
+    </div>
+
+    <div id="admin-view" style="display:none;">
+        <h2>Bookings Overview</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Phone</th>
+                    <th>IP Address</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody id="bookings-body"></tbody>
+        </table>
+        <br>
+        <button onclick="location.reload()" style="background:#444;padding:0.8rem 1.5rem;border-radius:6px;color:white;border:none;cursor:pointer;">
+            Refresh
+        </button>
+        &nbsp;&nbsp;
+        <button onclick="logout()" style="background:#c94c4c;padding:0.8rem 1.5rem;border-radius:6px;color:white;border:none;cursor:pointer;">
+            Logout
+        </button>
+    </div>
+
+    <script>
+        const ADMIN_USERNAME = "motion";
+        const ADMIN_PASSWORD = "taxi2026";
+
+        document.getElementById("admin-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const user = document.getElementById("admin-user").value.trim();
+            const pass = document.getElementById("admin-pass").value.trim();
+
+            if (user === ADMIN_USERNAME && pass === ADMIN_PASSWORD) {
+                localStorage.setItem("adminLoggedIn", "true");
+                document.getElementById("admin-login").style.display = "none";
+                document.getElementById("admin-view").style.display = "block";
+                loadBookings();
+            } else {
+                document.getElementById("login-error").textContent = "Invalid username or password";
+            }
+        });
+
+        // Auto-login if already authenticated in this session
+        if (localStorage.getItem("adminLoggedIn") === "true") {
+            document.getElementById("admin-login").style.display = "none";
+            document.getElementById("admin-view").style.display = "block";
+            loadBookings();
+        }
+
+        async function loadBookings() {
+            try {
+                const res = await fetch("http://localhost:3000/bookings");
+                if (!res.ok) throw new Error("Failed to fetch");
+                const bookings = await res.json();
+
+                const tbody = document.getElementById("bookings-body");
+                tbody.innerHTML = "";
+
+                bookings.forEach(b => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>${b.id}</td>
+                        <td>${b.phone}</td>
+                        <td>${b.ip}</td>
+                        <td>${new Date(b.timestamp).toLocaleString()}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error(err);
+                alert("Could not load bookings. Is the backend running?");
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("adminLoggedIn");
+            location.reload();
+        }
+    </script>
+</body>
+</html>

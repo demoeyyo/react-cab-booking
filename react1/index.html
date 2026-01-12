@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaxiRide Pro - Premium Rides</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">TaxiRide<span>Pro</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#booking">Book Ride</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Premium Taxi Experience</h1>
+            <p class="tagline">Choose your luxury ride • Book instantly • Confirmation via WhatsApp</p>
+            <a href="#booking" class="btn-primary">Book Now</a>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <div class="container">
+            <h2>Book Your Premium Ride</h2>
+            <form id="booking-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pickup Location</label>
+                        <input type="text" id="pickup" placeholder="Enter pickup address" required>
+                        <span class="error" id="pickup-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dropoff Location</label>
+                        <input type="text" id="dropoff" placeholder="Enter destination" required>
+                        <span class="error" id="dropoff-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date & Time</label>
+                        <input type="datetime-local" id="datetime" required>
+                        <span class="error" id="datetime-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Car Brand</label>
+                        <select id="car-brand" required>
+                            <option value="">Select Brand</option>
+                            <option value="Toyota Camry">Toyota Camry</option>
+                            <option value="Mercedes E-Class">Mercedes E-Class</option>
+                            <option value="BMW 5 Series">BMW 5 Series</option>
+                            <option value="Tesla Model Y">Tesla Model Y</option>
+                            <option value="Lexus ES">Lexus ES</option>
+                        </select>
+                        <span class="error" id="car-brand-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Passengers</label>
+                    <input type="number" id="passengers" min="1" max="6" value="1" required>
+                    <span class="error" id="passengers-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Additional Notes (optional)</label>
+                    <textarea id="notes" rows="3" placeholder="Any special requests..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submit-btn">Send Booking to WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 TaxiRide Pro • Luxury on Wheels</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

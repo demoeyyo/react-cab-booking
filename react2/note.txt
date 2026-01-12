@@ -1,0 +1,26 @@
+Features Added
+
+Dynamic Pricing
+Base price per car brand
+Extra ₦1,500 per additional passenger
+Real-time update on change
+
+Multiple WhatsApp Numbers
+Each car brand has its own number (using data-whatsapp attribute)
+Change data-whatsapp values to your real numbers
+
+Concise WhatsApp Message
+Short, mobile-friendly format
+Only essential info
+
+
+How to Customize
+
+you can change the whatsappNumber from index.html
+
+Change WhatsApp numbers
+In the <select> tag, update the data-whatsapp values to your real numbers (e.g. 2348012345678).
+Adjust Pricing
+Modify the basePrices object and perPassengerExtra in script.js.
+Add More Brands
+Just add more <option> tags with data-price and data-whatsapp.

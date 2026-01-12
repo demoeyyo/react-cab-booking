@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Motion Taxi – Book Your Ride</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">Motion <span>Taxi</span></h1>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#booking">Book Ride</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Welcome -->
+    <section id="home" class="hero">
+      <div class="container">
+        <h2>Premium Taxi Booking</h2>
+        <p>Choose your desired car brand and get instant confirmation via WhatsApp.</p>
+        <a href="#booking" class="btn">Book Now</a>
+      </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="booking" class="booking-section">
+      <div class="container">
+        <h2>Book Your Ride</h2>
+
+        <form id="booking-form" class="booking-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pickup">Pickup Location</label>
+              <input type="text" id="pickup" name="pickup" required placeholder="Enter pickup address" />
+              <span class="error" id="pickup-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="dropoff">Dropoff Location</label>
+              <input type="text" id="dropoff" name="dropoff" required placeholder="Enter destination" />
+              <span class="error" id="dropoff-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="datetime">Date & Time</label>
+              <input type="datetime-local" id="datetime" name="datetime" required />
+              <span class="error" id="datetime-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="car-brand">Preferred Car Brand</label>
+              <select id="car-brand" name="carBrand" required>
+                <option value="">Select brand</option>
+                <option value="Toyota Camry">Toyota Camry</option>
+                <option value="Mercedes E-Class">Mercedes E-Class</option>
+                <option value="BMW 5 Series">BMW 5 Series</option>
+                <option value="Tesla Model Y">Tesla Model Y</option>
+                <option value="Lexus ES">Lexus ES</option>
+              </select>
+              <span class="error" id="car-brand-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="passengers">Number of Passengers</label>
+              <input type="number" id="passengers" name="passengers" min="1" max="6" value="1" required />
+              <span class="error" id="passengers-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required placeholder="0803 xxx xxxx" />
+              <span class="error" id="phone-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="notes">Additional Notes (optional)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Any special requests..."></textarea>
+          </div>
+
+          <div class="price-display">
+            Estimated Fare: ₦<strong id="estimated-price">0</strong>
+          </div>
+
+          <button type="submit" class="btn-submit">Send Booking to WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Motion Taxi – All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

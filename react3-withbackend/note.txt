@@ -1,0 +1,15 @@
+Setup Instructions
+
+Frontend (React):
+Create project: npx create-vite@latest motion-taxi --template react
+Replace src/App.jsx with code above
+Run: npm run dev → http://localhost:5173
+
+Backend:
+npm init -y
+npm i express sqlite3 cors request-ip
+Run: node server.js
+
+PWA: Add manifest.json in public, and service worker if needed (Vite handles basic PWA).
+
+This is a professional React app with WhatsApp booking, backend storage for phone/IP, and mandatory PWA install prompt. Let me know for more!

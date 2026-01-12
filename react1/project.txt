@@ -1,0 +1,29 @@
+taxi-booking-app/
+├── public/
+│   ├── index.html
+│   └── favicon.ico        (optional)
+├── src/
+│   ├── components/
+│   │   ├── BookingForm.jsx
+│   │   └── Header.jsx
+│   ├── App.jsx
+│   ├── main.jsx
+│   ├── index.css
+│   └── App.css
+├── package.json
+└── vite.config.js
+
+1. Setup (Vite + React)
+Bash
+type from 01 to 04 once in the git bash terminal
+01 - npm create vite@latest taxi-booking-app -- --template react
+02 - cd taxi-booking-app
+03 - npm install
+04 - npm run dev
+
+Shortcuts
+  press r + enter to restart the server
+  press u + enter to show server url
+  press o + enter to open in browser
+  press c + enter to clear console
+  press q + enter to quit
